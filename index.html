@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Financial Tracker - Google Login</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+    <div id="login-page" class="container">
+      <h1>AturKeuangan</h1>
+      <p>Silakan login untuk mencatat pengeluaran Anda.</p>
+      <div id="buttonDiv"></div>
+    </div>
+
+    <div id="dashboard" class="container" style="display: none">
+      <header>
+        <h2>Halo, <span id="user-name"></span></h2>
+        <button onclick="logout()" class="btn-logout">Logout</button>
+      </header>
+
+      <section class="balance-card">
+        <h3>Total Saldo</h3>
+        <p id="total-balance">Rp 0</p>
+      </section>
+
+      <div class="input-group">
+        <input
+          type="text"
+          id="desc"
+          placeholder="Keterangan (misal: Makan Siang)"
+        />
+        <input type="number" id="amount" placeholder="Jumlah (Rp)" />
+        <button onclick="addTransaction()">Tambah</button>
+      </div>
+
+      <ul id="transaction-list"></ul>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
